@@ -1,27 +1,17 @@
-# Security notes
+# Security
 
-## Threat model
+The library reads Ruby and RBS files that may come from someone else.
 
-The gem `u738-rbs-type-coverage` is a pure library without I/O. The main risks are:
+## Defended
 
-- **Supply chain**: a compromised gem or CI action. Mitigation: standard library only, every gem
-  pinned by the committed `Gemfile.lock` (frozen installs), bundler-audit (the Ruby Advisory
-  Database) and OSV-Scanner over `Gemfile.lock` in the gates, Dependabot weekly updates, actions
-  pinned by commit SHA, minimal workflow permissions, MFA required to publish
-  (`rubygems_mfa_required`).
-- **Leaked secrets**: tokens committed by mistake. Mitigation: `gitleaks` runs in the local gates
-  and in CI; `.env` files and RubyGems credentials are never committed.
-- **Insecure code**: code evaluation, command injection, object injection through `Marshal.load`
-  or unsafe YAML, method dispatch chosen by input (`send`), disabled TLS verification.
-  Mitigation: RuboCop's Security and Lint cops and the factory's Semgrep rules
-  (`.semgrep/factory-rules.yml`, `nosemgrep` ignored); fix the code instead of silencing it.
-- **Untrusted input**: callers may pass hostile strings. Mitigation: validate input and raise
-  explicit, documented errors; never deserialize untrusted data with `Marshal`; never build a
-  shell command line from data.
+- Files are parsed and never run, loaded or evaluated.
+- The library uses no network, credentials or external programs. It writes one file, and only when the Rake task gets `OUTPUT`.
+- A baseline is plain JSON, and its content is checked before it is used.
 
-## Publishing
+## Not defended
 
-Releases are git tags; publishing on RubyGems needs an account with MFA, whose credentials are
-never stored in the repository.
+- The depth of nested code and the size of the files have no limit. A file made for it can use much memory or overflow the stack. Limit the process when you measure code you do not trust.
+- Links inside the root are read as the system resolves them, so they may lead outside it. File names and parser messages are printed as they are.
+- It does not check that the signatures are correct.
 
-To report a vulnerability, see [SECURITY.md](../SECURITY.md).
+Report a vulnerability as [SECURITY.md](../SECURITY.md) says.

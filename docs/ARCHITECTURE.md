@@ -1,32 +1,24 @@
 # Architecture
 
-## Purpose
+## Overview
 
-The gem `u738-rbs-type-coverage` is a small, dependency-free Ruby library: Measures how much of a Ruby codebase has RBS or Sorbet types, per file, class and method, and fails when the figure goes down
+`rbs-type-coverage` reads the Ruby files of a folder with [Prism](https://github.com/ruby/prism) and its `.rbs` files with the [RBS](https://github.com/ruby/rbs) parser. It never loads or runs them. It gives each method its signature, counts, and returns a report.
 
-## Shape
+## Main components
 
-```text
-caller code --> require "trysac/rbs_type_coverage" (lib/trysac/rbs_type_coverage.rb)
-                    |
-                    +-- module Trysac::RbsTypeCoverage (lib/trysac/rbs_type_coverage/)
-                          +-- modules with pure module functions; no I/O, no global mutable state
-                          +-- @api private helpers (optional)
-```
+- **`TypeCoverage`**: finds the files, matches methods with signatures and builds the report.
+- **`Parser::RubyParser`**: visits the Prism tree and finds the methods, with their class, level, visibility and parameters. It uses `MethodList` (what was found), `LiteralNames` (names written as symbols or strings), `ParameterCount` and `SorbetSignature` (`sig` blocks).
+- **`Parser::RbsReader`**: returns the signatures of an RBS file.
+- **`Report`**: the result, by file and by class, and its JSON.
+- **`Baseline`**: compares a report with a saved one.
+- **`ReportText`** and **`CoverageTask`**: the text and the Rake task `types:coverage`.
 
-- **Public API**: every public module, class, constant and method under `lib/` that is not marked
-  `@api private`. Private helpers may change without a major version.
-- **Errors**: invalid input raises an `ArgumentError` subclass of the library (such as
-  `BlankInputError`) documented with `@raise`. The library never prints, exits, monkey-patches
-  core classes or changes global state.
-- **Side effects**: none. If a feature needs I/O, accept an IO object, a string or a small duck
-  type instead of opening files, and record the choice in an ADR.
+## Design decisions
 
-## Quality contract
-
-`scripts/check.rb` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
-
-## Decisions
-
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+- **Static reading**: a method defined while the program runs is not seen. Aliases, delegators and `define_method` are noted only so that their signatures are not called stale.
+- **Matching**: by full class name, method name and level (instance or class). A `sig` block belongs only to the statement right after it, and a method that has one does not look for an RBS signature.
+- **Partial is covered**: a signature with `untyped` counts in the percentage and is also counted apart.
+- **Rounding down**: `100.0` always means every method.
+- **Stable output**: files are sorted by path and JSON keys by name, so two runs give the same bytes.
+- **No silent gaps**: a file that cannot be parsed is listed in the report, and the Rake task fails.
+- **Rake is optional**: the library does not load it. The task exists only when its file is required.
