@@ -1,0 +1,38 @@
+Third-party notices of u738-rbs-type-coverage
+
+This software uses the packages below. Each one keeps its own license.
+
+================================================================================
+logger 1.7.0 (gem)
+License: Ruby AND BSD-2-Clause
+Source: https://rubygems.org/gems/logger/versions/1.7.0
+
+The license text was not found in the installed package.
+
+================================================================================
+prism 2.1.0 (gem)
+License: MIT
+Source: https://rubygems.org/gems/prism/versions/2.1.0
+
+The license text was not found in the installed package.
+
+================================================================================
+rake 13.4.2 (gem)
+License: MIT
+Source: https://rubygems.org/gems/rake/versions/13.4.2
+
+The license text was not found in the installed package.
+
+================================================================================
+rbs 4.4.1 (gem)
+License: BSD-2-Clause AND Ruby
+Source: https://rubygems.org/gems/rbs/versions/4.4.1
+
+The license text was not found in the installed package.
+
+================================================================================
+tsort 0.2.0 (gem)
+License: Ruby AND BSD-2-Clause
+Source: https://rubygems.org/gems/tsort/versions/0.2.0
+
+The license text was not found in the installed package.

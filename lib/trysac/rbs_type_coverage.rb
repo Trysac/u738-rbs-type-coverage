@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
 require_relative "rbs_type_coverage/version"
-require_relative "rbs_type_coverage/blank_input_error"
-require_relative "rbs_type_coverage/text"
+require_relative "rbs_type_coverage/type_coverage"
+require_relative "rbs_type_coverage/report"
+require_relative "rbs_type_coverage/baseline"
 
-# The namespace of the Trysac factory's Ruby libraries.
+# Namespace shared by the gems of this author.
 module Trysac
-  # Measures how much of a Ruby codebase has RBS or Sorbet types, per file, class and method, and fails
-  # when the figure goes down
+  # Measures how much of a Ruby codebase has RBS or Sorbet signatures.
   module RbsTypeCoverage
   end
 end

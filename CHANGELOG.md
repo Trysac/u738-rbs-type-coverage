@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added rbs-type-coverage library to measure type coverage using RBS and Sorbet signatures, with baseline comparison and Rake task.
 - Initial project structure from the factory utility template.

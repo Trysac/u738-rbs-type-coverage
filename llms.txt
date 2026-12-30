@@ -1,7 +1,7 @@
 # rbs-type-coverage
 
 > Measures how much of a Ruby codebase has RBS or Sorbet types, per file, class and method, and fails when the figure goes down Gem `u738-rbs-type-coverage`, module `Trysac::RbsTypeCoverage`, MIT licensed, Ruby >= 4.0,
-> standard library only.
+> depends on `rbs`, `prism` and `rake`.
 
 ## Docs
 
